@@ -1,0 +1,217 @@
+{
+  "info": {
+    "name": "API local ESEIT - Productos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "API-01 GET /productos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código 200', function () { pm.response.to.have.status(200); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('La respuesta es un arreglo no vacío', function () { pm.expect(cuerpo).to.be.an('array').that.is.not.empty; });",
+              "pm.test('Cada producto tiene id numérico, nombre texto y precio positivo', function () {",
+              "  cuerpo.forEach(p => { pm.expect(p.id).to.be.a('number'); pm.expect(p.nombre).to.be.a('string').and.not.empty; pm.expect(p.precio).to.be.a('number').and.above(0); });",
+              "});",
+              "pm.test('Incluye el producto inicial Cuaderno', function () { pm.expect(cuerpo.some(p => p.nombre === 'Cuaderno')).to.be.true; });",
+              "// Umbral: API local en memoria, sin red ni base de datos; 200 ms deja margen ante picos del equipo.",
+              "pm.test('Tiempo de respuesta < 200 ms', function () { pm.expect(pm.response.responseTime).to.be.below(200); });",
+              "pm.test('Content-Type es JSON', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/productos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "productos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "API-02 POST /productos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código 201', function () { pm.response.to.have.status(201); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('Devuelve ID numérico', function () { pm.expect(cuerpo.id).to.be.a('number'); });",
+              "pm.test('Conserva nombre y precio enviados', function () { pm.expect(cuerpo.nombre).to.eql('Lapicero'); pm.expect(cuerpo.precio).to.eql(1500); });",
+              "pm.collectionVariables.set('id', cuerpo.id); // se usa en API-03, API-04 y API-05",
+              "// Umbral: API local en memoria, sin red ni base de datos; 200 ms deja margen ante picos del equipo.",
+              "pm.test('Tiempo de respuesta < 200 ms', function () { pm.expect(pm.response.responseTime).to.be.below(200); });",
+              "pm.test('Content-Type es JSON', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/productos",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "productos"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Lapicero\",\n  \"precio\": 1500\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "API-03 GET /productos/{id}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código 200', function () { pm.response.to.have.status(200); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El ID coincide con el creado', function () { pm.expect(cuerpo.id).to.eql(Number(pm.collectionVariables.get('id'))); });",
+              "pm.test('Nombre y precio coinciden con el registro creado', function () { pm.expect(cuerpo.nombre).to.eql('Lapicero'); pm.expect(cuerpo.precio).to.eql(1500); });",
+              "// Umbral: API local en memoria, sin red ni base de datos; 200 ms deja margen ante picos del equipo.",
+              "pm.test('Tiempo de respuesta < 200 ms', function () { pm.expect(pm.response.responseTime).to.be.below(200); });",
+              "pm.test('Content-Type es JSON', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/productos/{{id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "productos",
+            "{{id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "API-04 PUT /productos/{id}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código 200', function () { pm.response.to.have.status(200); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('Se conserva el ID', function () { pm.expect(cuerpo.id).to.eql(Number(pm.collectionVariables.get('id'))); });",
+              "pm.test('Cambian nombre y precio', function () { pm.expect(cuerpo.nombre).to.eql('Lapicero azul'); pm.expect(cuerpo.precio).to.eql(1800); });",
+              "// Umbral: API local en memoria, sin red ni base de datos; 200 ms deja margen ante picos del equipo.",
+              "pm.test('Tiempo de respuesta < 200 ms', function () { pm.expect(pm.response.responseTime).to.be.below(200); });",
+              "pm.test('Content-Type es JSON', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/productos/{{id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "productos",
+            "{{id}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Lapicero azul\",\n  \"precio\": 1800\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "API-05 DELETE /productos/{id}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Código 200', function () { pm.response.to.have.status(200); });",
+              "const cuerpo = pm.response.json();",
+              "pm.test('El campo eliminado contiene el ID enviado', function () { pm.expect(cuerpo.eliminado).to.eql(Number(pm.collectionVariables.get('id'))); });",
+              "// Umbral: API local en memoria, sin red ni base de datos; 200 ms deja margen ante picos del equipo.",
+              "pm.test('Tiempo de respuesta < 200 ms', function () { pm.expect(pm.response.responseTime).to.be.below(200); });",
+              "pm.test('Content-Type es JSON', function () { pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/productos/{{id}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "productos",
+            "{{id}}"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3035"
+    },
+    {
+      "key": "id",
+      "value": ""
+    }
+  ]
+}
