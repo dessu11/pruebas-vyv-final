@@ -1,0 +1,13 @@
+{
+  "name": "qa-saucedemo-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pruebas automatizadas de SauceDemo - Proyecto final QA ESEIT",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}
