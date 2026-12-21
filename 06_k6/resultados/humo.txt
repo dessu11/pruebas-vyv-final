@@ -102,7 +102,7 @@ running (0m29.0s), 1/1 VUs, 28 complete and 0 interrupted iterations
 humo   [  97% ] 1 VUs  29.0s/30s
 
 running (0m30.0s), 1/1 VUs, 29 complete and 0 interrupted iterations
-humo ↓ [ 100% ] 1 VUs  30s
+humo   [ 100% ] 1 VUs  30.0s/30s
 
 
   █ THRESHOLDS 
@@ -111,7 +111,7 @@ humo ↓ [ 100% ] 1 VUs  30s
     ✓ 'rate>0.99' rate=100.00%
 
     http_req_duration
-    ✓ 'p(95)<100' p(95)=630.19µs
+    ✓ 'p(95)<100' p(95)=585.01µs
 
     http_req_failed
     ✓ 'rate<0.01' rate=0.00%
@@ -119,7 +119,7 @@ humo ↓ [ 100% ] 1 VUs  30s
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 90      2.996584/s
+    checks_total.......: 90      2.995228/s
     checks_succeeded...: 100.00% 90 out of 90
     checks_failed......: 0.00%   0 out of 90
 
@@ -128,14 +128,14 @@ humo ↓ [ 100% ] 1 VUs  30s
     ✓ incluye Cuaderno
 
     HTTP
-    http_req_duration..............: avg=487.19µs min=311.13µs med=360.28µs max=2.81ms p(90)=561.63µs p(95)=630.19µs
-      { expected_response:true }...: avg=487.19µs min=311.13µs med=360.28µs max=2.81ms p(90)=561.63µs p(95)=630.19µs
+    http_req_duration..............: avg=486.9µs min=284.84µs med=350.42µs max=3.55ms p(90)=494.45µs p(95)=585.01µs
+      { expected_response:true }...: avg=486.9µs min=284.84µs med=350.42µs max=3.55ms p(90)=494.45µs p(95)=585.01µs
     http_req_failed................: 0.00%  0 out of 30
-    http_reqs......................: 30     0.998861/s
+    http_reqs......................: 30     0.998409/s
 
     EXECUTION
-    iteration_duration.............: avg=1s       min=1s       med=1s       max=1s     p(90)=1s       p(95)=1s      
-    iterations.....................: 30     0.998861/s
+    iteration_duration.............: avg=1s      min=1s       med=1s       max=1.01s  p(90)=1s       p(95)=1s      
+    iterations.....................: 30     0.998409/s
     vus............................: 1      min=1       max=1
     vus_max........................: 1      min=1       max=1
 

@@ -201,7 +201,7 @@ carga   [ 100% ] 10 VUs  1m00.0s/1m0s
     ✓ 'rate>0.99' rate=100.00%
 
     http_req_duration
-    ✓ 'p(95)<200' p(95)=1.09ms
+    ✓ 'p(95)<200' p(95)=1.19ms
 
     http_req_failed
     ✓ 'rate<0.01' rate=0.00%
@@ -209,7 +209,7 @@ carga   [ 100% ] 10 VUs  1m00.0s/1m0s
 
   █ TOTAL RESULTS 
 
-    checks_total.......: 1800    29.970528/s
+    checks_total.......: 1800    29.964591/s
     checks_succeeded...: 100.00% 1800 out of 1800
     checks_failed......: 0.00%   0 out of 1800
 
@@ -218,14 +218,14 @@ carga   [ 100% ] 10 VUs  1m00.0s/1m0s
     ✓ incluye Cuaderno
 
     HTTP
-    http_req_duration..............: avg=635.69µs min=97.36µs med=586.85µs max=2.24ms p(90)=958.48µs p(95)=1.09ms
-      { expected_response:true }...: avg=635.69µs min=97.36µs med=586.85µs max=2.24ms p(90)=958.48µs p(95)=1.09ms
+    http_req_duration..............: avg=715.6µs min=237.1µs med=692.05µs max=2.49ms p(90)=1.09ms p(95)=1.19ms
+      { expected_response:true }...: avg=715.6µs min=237.1µs med=692.05µs max=2.49ms p(90)=1.09ms p(95)=1.19ms
     http_req_failed................: 0.00%  0 out of 600
-    http_reqs......................: 600    9.990176/s
+    http_reqs......................: 600    9.988197/s
 
     EXECUTION
-    iteration_duration.............: avg=1s       min=1s      med=1s       max=1s     p(90)=1s       p(95)=1s    
-    iterations.....................: 600    9.990176/s
+    iteration_duration.............: avg=1s      min=1s      med=1s       max=1s     p(90)=1s     p(95)=1s    
+    iterations.....................: 600    9.988197/s
     vus............................: 10     min=10       max=10
     vus_max........................: 10     min=10       max=10
 
